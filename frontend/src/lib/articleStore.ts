@@ -3,6 +3,7 @@ import { readDivisions, assertDivisionScope } from "./divisionStore";
 import { contentOwner } from "../data/divisionCms";
 import type { AdminIdentity } from "../data/adminAccount";
 import { CmsError } from "./cmsError";
+import { assertKnownContentSites } from "./contentScope";
 import { mkdir, readFile, rename, unlink, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { randomUUID } from "node:crypto";
@@ -67,7 +68,7 @@ export async function createArticle(input: ArticleInput, actor: AdminIdentity) {
   const parsed = articleInputSchema.parse(input);
   await (await import("./cmsMedia")).validateMediaOwnership(parsed,actor);
   if(actor.division) { if((parsed.ownerDivision !== undefined && parsed.ownerDivision !== actor.division) || parsed.audience?.some(d=>d!==actor.division)) throw new CmsError("Tidak dapat mengubah kepemilikan artikel.",403); parsed.ownerDivision = actor.division; }
-  const known = new Set((await readDivisions()).map(d=>d.slug)); if([parsed.ownerDivision,...(parsed.audience||[])].some(d=>d && !known.has(d))) throw new CmsError("Divisi tidak dikenal.");
+  assertKnownContentSites(parsed, new Set((await readDivisions()).map(division => division.slug)));
   const id = randomUUID();
   return mutate(records => {
     let slug = parsed.slug || articleSlug(parsed.title) || `artikel-${id.slice(0, 8)}`;
@@ -89,7 +90,7 @@ export async function updateArticle(id: string, revision: number, input: Article
   const parsed = articleInputSchema.parse(input);
   await (await import("./cmsMedia")).validateMediaOwnership(parsed,actor);
   if(actor.division) { if((parsed.ownerDivision !== undefined && parsed.ownerDivision !== actor.division)) throw new CmsError("Tidak dapat mengubah kepemilikan artikel.",403); parsed.ownerDivision = actor.division; }
-  const known = new Set((await readDivisions()).map(d=>d.slug)); if([parsed.ownerDivision,...(parsed.audience||[])].some(d=>d && !known.has(d))) throw new CmsError("Divisi tidak dikenal.");
+  assertKnownContentSites(parsed, new Set((await readDivisions()).map(division => division.slug)));
   return mutate(records => {
     const current = records.find(record => record.id === id);
     if (!current) throw new ArticleError("NOT_FOUND");

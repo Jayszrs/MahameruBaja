@@ -54,7 +54,7 @@ export default function UnifiedHomeContent({ content, division, children }: { co
   const team = content.contacts.find(c => c.published && c.whatsapp && c.divisions.includes(division?.slug || "laser-cutting")) ?? content.contacts.find(c => c.published && c.whatsapp && !c.divisions.length);
   const wa = team ? `https://wa.me/${internationalPhone(team.whatsapp)}` : divisionWhatsApp(division?.slug || "laser-cutting");
   const accounts = division ? content.socialAccounts.filter(account => account.audience ? account.audience.includes(division.slug) : contentOwner(account) ? contentOwner(account) === division.slug || account.divisions?.includes(division.slug) : !accountDivisionSlugs(account).length || accountDivisionSlugs(account).includes(division.slug)) : content.socialAccounts;
-  const posts = division ? content.socialPosts.filter(post => visibleInDivision(post,division.slug)) : content.socialPosts;
+  const posts = content.socialPosts.filter(post => division ? visibleInDivision(post, division.slug) : post.audience?.includes("main") ?? true);
   // Only show banners addressed to this division. Never relabel a different
   // division's offer or silently invent a promotion to fill the layout.
   const promos = division ? content.promotions.filter(promo => promo.audience ? promo.audience.includes(division.slug) : contentOwner(promo) === division.slug || !contentOwner(promo) && (promo.ctaHref === base || promo.ctaHref.startsWith(`${base}/`))) : content.promotions;
