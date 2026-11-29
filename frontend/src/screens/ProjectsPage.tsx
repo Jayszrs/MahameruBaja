@@ -10,7 +10,6 @@ export default function ProjectsPage({ projects = [], categoryOrder }: { project
   return <PublicText>
     <PublicSection section="project-opening" page="gallery"><section id="galeri-proyek-pembuka" className="projects-hero" aria-labelledby="projects-hero-heading">
       <RotatingHeroMedia className="projects-parallax-media" images={[laserImage,"/images/steel-indonesia/toko-mahameru.jpg","/images/steel-indonesia/besi-beton.jpg"]} />
-      <div className="projects-hero-shade" aria-hidden="true" />
       <div className="home-grid" aria-hidden="true" />
       <div className="home-shell projects-hero-content" data-reveal>
         <nav aria-label="Breadcrumb"><Link to="/">Beranda</Link><span>/</span><span>Proyek</span></nav>

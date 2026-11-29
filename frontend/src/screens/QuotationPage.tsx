@@ -1,5 +1,6 @@
 "use client";
 import PublicText from "../components/PublicText";
+import Image from "../components/CmsImage";
 import { useDivisionDirectory } from "../components/DivisionDirectory";
 
 import { useState } from 'react';
@@ -147,9 +148,8 @@ function QuotationForm() {
     <PublicText>
       {/* Hero */}
       <section className="pt-36 pb-12 bg-navy relative overflow-hidden" aria-labelledby="quotation-hero-heading">
-        <div className="simple-hero-media" data-parallax="0.27" aria-hidden="true"><img src="/images/hero-steel-logistics-v1.png" alt="" /></div>
-        <div className="simple-hero-shade" aria-hidden="true" />
-        <div className="relative z-10 max-w-[1280px] mx-auto px-6 lg:px-8">
+        <div className="simple-hero-media" aria-hidden="true"><Image src="/images/hero-steel-logistics-v1.png" alt="" fill sizes="100vw" loading="eager" fetchPriority="high" /></div>
+        <div className="simple-hero-copy relative z-10 max-w-[1280px] mx-auto px-6 lg:px-8">
           <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-xs text-white/40 mb-5">
             <Link to="/" className="hover:text-white transition-colors">Beranda</Link>
             <span>/</span>

@@ -68,8 +68,7 @@ export default function KontakPage({ contacts }: { contacts: TeamContact[] }) {
       {/* Hero */}
       <PublicSection section="opening"><section className="pt-36 pb-14 bg-graphite relative overflow-hidden" aria-labelledby="kontak-hero-heading">
         <RotatingHeroMedia className="simple-hero-media" images={["/images/steel-indonesia/toko-mahameru.jpg","/images/steel-indonesia/hollow.jpg","/images/steel-indonesia/besi-beton.jpg"]} />
-        <div className="simple-hero-shade" aria-hidden="true" />
-        <div className="relative z-10 max-w-[1280px] mx-auto px-6 lg:px-8">
+        <div className="simple-hero-copy relative z-10 max-w-[1280px] mx-auto px-6 lg:px-8">
           <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-xs text-white/40 mb-5">
             <Link to="/" className="hover:text-white transition-colors">Beranda</Link>
             <span>/</span>

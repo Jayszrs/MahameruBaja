@@ -16,13 +16,15 @@ export default function HeroCarousel({ slides: heroSlides, rating: googleRating,
   const requestedSlideId = searchParams.get("heroSlide");
   const requestedSlideIndex = requestedSlideId ? heroSlides.findIndex(slide => slide.id === requestedSlideId) : -1;
   const directPreview = searchParams.get("cms-preview") === "1" && requestedSlideIndex >= 0;
-  const [activeIndex, setActiveIndex] = useState(directPreview ? requestedSlideIndex : 0);
+  const initialIndex = directPreview ? requestedSlideIndex : 0;
+  const [activeIndex, setActiveIndex] = useState(initialIndex);
   const [paused, setPaused] = useState(false);
   const [userPaused, setUserPaused] = useState(false);
   const [interacting, setInteracting] = useState(false);
   const [playedVideos, setPlayedVideos] = useState<Set<number>>(() => new Set());
   const [failed, setFailed] = useState<Set<number>>(() => new Set());
   const [previousIndex, setPreviousIndex] = useState<number | null>(null);
+  const [readyImages, setReadyImages] = useState<Set<string>>(() => new Set());
   const videoRefs = useRef<Array<HTMLVideoElement | null>>([]);
   const activeSlide = heroSlides[activeIndex] || {id:"empty",type:"image",eyebrow:companyName,title:"Mari bicarakan kebutuhan Anda.",accent:"",description:"Hubungi tim untuk informasi material dan layanan.",primaryAction:{label:"Hubungi kami",href:"/kontak"},secondaryAction:{label:"Lihat website",href:"/"},visualNote:""};
   function nextSlide(completed = playedVideos) {
@@ -33,6 +35,11 @@ export default function HeroCarousel({ slides: heroSlides, rating: googleRating,
     return activeIndex;
   }
   const nextIndex = nextSlide();
+  const activeImageReady = readyImages.has(activeSlide.media);
+  const activeMediaReady = activeImageReady || activeSlide.type === "video" || failed.has(activeIndex);
+  const upcoming = heroSlides[nextIndex];
+  const warmIndex = !directPreview && !paused && !userPaused && activeMediaReady &&
+    nextIndex !== activeIndex && !failed.has(nextIndex) && upcoming?.type === "image" ? nextIndex : null;
 
   function videoEnded(index: number) {
     if (index !== activeIndex) return;
@@ -43,7 +50,7 @@ export default function HeroCarousel({ slides: heroSlides, rating: googleRating,
 
   function goToSlide(index: number) {
     if (index === activeIndex) return;
-    setPreviousIndex(activeIndex);
+    if (activeMediaReady) setPreviousIndex(activeIndex);
     setActiveIndex(index);
   }
 
@@ -69,17 +76,17 @@ export default function HeroCarousel({ slides: heroSlides, rating: googleRating,
   useEffect(() => {
     if (directPreview || paused || userPaused || interacting || nextIndex === activeIndex || activeSlide.type === "video" && !failed.has(activeIndex) || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const timer = window.setTimeout(() => {
-      setPreviousIndex(activeIndex);
+      if (activeMediaReady) setPreviousIndex(activeIndex);
       setActiveIndex(nextIndex);
     }, ROTATION_INTERVAL);
     return () => window.clearTimeout(timer);
-  }, [activeIndex, nextIndex, paused, userPaused, interacting, activeSlide.type, failed, directPreview]);
+  }, [activeIndex, nextIndex, paused, userPaused, interacting, activeSlide.type, activeMediaReady, failed, directPreview]);
 
   useEffect(() => {
-    if (previousIndex === null) return;
+    if (previousIndex === null || !activeMediaReady) return;
     const timer = window.setTimeout(() => setPreviousIndex(null), 900);
     return () => window.clearTimeout(timer);
-  }, [previousIndex]);
+  }, [previousIndex, activeMediaReady]);
 
   return (
     <PublicText><PublicSection section="hero"><section id="hero-beranda"
@@ -89,10 +96,10 @@ export default function HeroCarousel({ slides: heroSlides, rating: googleRating,
       onFocusCapture={() => setInteracting(true)} onBlurCapture={event => { if (!event.currentTarget.contains(event.relatedTarget)) setInteracting(false); }}
     >
       <div className="hero-carousel-media" aria-hidden="true">
-        {heroSlides.map((slide, index) => (index === activeIndex || index === previousIndex) && (
-          <div className={`hero-carousel-layer ${index === activeIndex ? "is-active" : ""}`} key={slide.id}>
+        {heroSlides.map((slide, index) => (index === activeIndex || index === previousIndex || index === warmIndex) && (
+          <div className={`hero-carousel-layer${index === activeIndex && (activeMediaReady || previousIndex === null) ? " is-active" : index === previousIndex ? " is-previous" : ""}`} key={slide.id}>
             <div className="hero-carousel-parallax">
-              {failed.has(index) ? <Image unoptimized src={slide.poster || heroSlides.find(s=>s.type === "image")?.media || "/images/laser-cutting-illustration.jpg"} alt="" fill sizes="100vw" /> : slide.type === "video" ? (
+              {failed.has(index) ? <Image responsiveHero src={slide.poster || heroSlides.find(s => s.type === "image" && s.media !== slide.media)?.media || "/images/laser-cutting-illustration.jpg"} alt="" fill sizes="100vw" loading="eager" /> : slide.type === "video" ? (
                 <video
                   ref={(node) => { videoRefs.current[index] = node; }}
                   src={slide.media}
@@ -106,14 +113,16 @@ export default function HeroCarousel({ slides: heroSlides, rating: googleRating,
                 />
               ) : (
                 <Image
+                  responsiveHero
                   src={slide.media}
                   alt=""
                   fill
-                  preload={index === 0}
-                  loading={index === 0 ? undefined : "eager"}
+                  loading="eager"
+                  fetchPriority={index === activeIndex ? index === initialIndex ? "high" : "auto" : "low"}
                   decoding="async"
                   sizes="100vw"
                   style={{ objectPosition: slide.objectPosition }}
+                  onLoad={() => setReadyImages(current => current.has(slide.media) ? current : new Set(current).add(slide.media))}
                   onError={() => setFailed(current => new Set(current).add(index))}
                 />
               )}

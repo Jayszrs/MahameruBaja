@@ -1,4 +1,7 @@
-/* Keep the photograph's color; text gets its own contrast instead of a white wash. */
+.public-site {
+  --photo-text-shadow: 0 1px 2px #141719, 0 0 4px #141719, 0 2px 10px #141719;
+}
+
 .hero-carousel.hero-carousel-bright {
   --hero-surface: #303c43;
   --hero-ink: #fff;
@@ -7,13 +10,13 @@
   color: var(--hero-ink);
 }
 .hero-carousel-bright .hero-carousel-media { inset: 0 0 59px; z-index: 0; background: #e7e9e5; overflow: hidden; }
-.hero-carousel-bright .hero-carousel-media::after { content: ""; position: absolute; inset: 0; z-index: 1; background: rgb(9 17 24 / .12); pointer-events: none; }
 .hero-carousel-bright .hero-carousel-parallax { inset: 0; transform: none; will-change: auto; }
 .hero-carousel-bright .hero-carousel-layer { transform: none; }
-.hero-carousel-bright .hero-carousel-layer :is(img, video) { filter: brightness(1.24) contrast(.92) saturate(1.08); }
+.hero-carousel-bright .hero-carousel-layer.is-previous { opacity: 1; }
+.hero-carousel-bright .hero-carousel-layer :is(img, video) { filter: none; }
 .public-site .hero-carousel.hero-carousel-bright .hero-carousel-layout { min-height: 770px; padding-block: 168px 60px; flex-direction: column; align-items: start; justify-content: center; }
 .public-site .hero-carousel-bright .hero-carousel-copy-wrap { width: min(760px, 64%); transform: none; will-change: auto; }
-.public-site .hero-carousel-bright .hero-carousel-copy { max-width: none; text-shadow: 0 1px 2px rgb(0 0 0 / .95), 0 0 3px rgb(0 0 0 / .8), 0 3px 18px rgb(0 0 0 / .65); }
+.public-site .hero-carousel-bright .hero-carousel-copy { max-width: none; text-shadow: var(--photo-text-shadow); }
 .public-site .hero-carousel-bright .hero-carousel-copy h1 { font-size: clamp(38px, 4.1vw, 60px); line-height: 1.1; letter-spacing: -.035em; overflow-wrap: anywhere; }
 .public-site .hero-carousel-bright .hero-carousel-copy h1 em { color: #fff; text-decoration: underline; text-decoration-color: var(--color-brand); text-decoration-thickness: .07em; text-underline-offset: .12em; }
 .public-site .hero-carousel-bright .hero-carousel-eyebrow { color: #fff; font-family: var(--font-body); font-size: 14px; letter-spacing: .015em; }
@@ -37,6 +40,29 @@
 .hero-slide-selector span { min-width: 40px; font-size: 14px; text-align: center; font-variant-numeric: tabular-nums; }
 .hero-carousel-bright :is(a, button):focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
 .hero-carousel-bright .hero-announcement { position: relative; z-index: 1; }
+
+.public-site :is(.company-about-hero, .projects-hero, .unit-sub-hero, .social-page-hero) .rotating-hero-media,
+.public-site .simple-hero-media,
+.public-site :is(.home-laser-media, .home-routes .home-route-card .home-route-media) { inset: 0; transform: none; will-change: auto; }
+.public-site :is(.projects-parallax-media, .simple-hero-media, .home-laser-media, .home-routes .home-route-card .home-route-media) img { filter: none; }
+.public-site :is(.company-about-hero, .projects-hero, .unit-sub-hero, .social-page-hero, .home-laser, .home-final) > :is(.home-shell, .industrial-container),
+.public-site :is(.home-route-card, .simple-hero-copy) { text-shadow: var(--photo-text-shadow); }
+.public-site :is(.company-about-hero, .projects-hero, .unit-sub-hero, .social-page-hero) :is(nav, p, .jasa-hero-caption),
+.public-site :is(.home-laser, .home-final) .home-shell > p,
+.public-site .simple-hero-copy :is(nav, nav span, p, small) { color: #fff; }
+.public-site .company-about-hero nav { opacity: 1; }
+.public-site :is(.company-about-hero, .social-page-hero) h1 em {
+  color: #fff;
+  text-decoration: underline var(--color-brand);
+  text-decoration-thickness: .07em;
+  text-underline-offset: .12em;
+}
+.public-site :is(.company-about-hero, .home-laser) .home-button-ghost {
+  color: var(--color-graphite);
+  background: #fff;
+  text-shadow: none;
+}
+.public-site :is(.company-about-hero, .home-laser) .home-button-ghost:hover { color: var(--color-brand-dark); }
 
 /* Public dialogs and the CMS preview share the same responsive poster frame. */
 .poster-welcome { color: var(--color-gunmetal, #202427); background: #fff; border-radius: 12px; overflow-wrap: anywhere; }
@@ -62,7 +88,6 @@
 @media (max-width: 1023px) {
   .hero-carousel-bright .hero-carousel-media { inset: 0 0 59px; }
   .public-site .hero-carousel-bright .hero-carousel-copy-wrap { width: min(720px, 82%); }
-  .hero-carousel-bright .hero-carousel-media::after { background: rgb(9 17 24 / .12); }
   .public-site .hero-carousel.hero-carousel-bright .hero-carousel-layout { min-height: 740px; padding-top: 120px; }
 }
 @media (max-width: 760px) {
@@ -78,7 +103,6 @@
   .public-site .hero-carousel-bright .hero-rating-link small { font-size: 12px; }
   .public-site .hero-carousel-bright .hero-carousel-meta { display: none; }
   .hero-carousel-bright .hero-carousel-media { position: absolute; inset: 0 0 59px; z-index: 0; width: 100%; height: auto; }
-  .hero-carousel-bright .hero-carousel-media::after { background: rgb(9 17 24 / .12); }
   .poster-welcome[open] { display: flex; flex-direction: column; width: calc(100vw - 24px); max-height: calc(100dvh - 24px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)); overflow: hidden; }
   .poster-welcome .poster-welcome-layout { min-height: 0; overflow-y: auto; scrollbar-width: thin; }
   .poster-welcome .poster-welcome-image { height: clamp(180px, 45dvh, 400px); }

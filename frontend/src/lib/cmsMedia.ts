@@ -3,7 +3,9 @@ import { randomUUID } from "node:crypto";
 import { mkdir, unlink, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { del, put } from "@vercel/blob";
+import sharp from "sharp";
 import { z } from "zod";
+import { cmsImageWidths } from "../data/cmsImageSizes";
 import { cmsCollection } from "./cmsCollection";
 import { usingPreviewBlob } from "./previewBlobStore";
 import { cmsBlobPrefix } from "./cmsStorageConfig";
@@ -16,8 +18,8 @@ import { readPublicDivisions, readDivisions } from "./divisionStore";
 import { contentOwner } from "../data/divisionCms";
 import { scopeContent } from "./contentScope";
 import { localMediaUrl, mediaFilename, mediaReferences, referencesMedia } from "./mediaReferences";
-import { normalizeUpload, type UploadKind } from "./mediaValidation";
-import { blobMediaSource, localMediaSource, missingMedia, respondWithMedia } from "./mediaResponse";
+import { imageByteLimit, normalizeUpload, type UploadKind } from "./mediaValidation";
+import { blobMediaSource, localMediaSource, missingMedia, privateMediaHeaders, respondWithMedia } from "./mediaResponse";
 
 const index = cmsCollection("media-index", z.array(z.object({ filename: z.string(), ownerDivision: z.string().nullable(), mime: z.string(), createdAt: z.string() })), () => []);
 const directory = path.join(process.env.CMS_DATA_DIR || path.join(process.cwd(), ".cms-data"), "private-media");
@@ -86,7 +88,27 @@ export async function cmsMediaResponse(filename: string, actor: AdminIdentity | 
   const records = actor && !actor.mustChangePassword ? await index.read() : await cachedPublicCms("public-media-index", () => index.read());
   const record = records.find(item => item.filename === filename);
   if (!record) return missingMedia();
-  const source = usingPreviewBlob() ? await blobMediaSource(`${prefix()}${filename}`) : await localMediaSource(path.join(directory, filename));
-  if (!source || !await mediaAllowed(`/api/cms/media/${filename}`, actor)) return missingMedia();
+  const [source, allowed] = await Promise.all([
+    usingPreviewBlob() ? blobMediaSource(`${prefix()}${filename}`) : localMediaSource(path.join(directory, filename)),
+    mediaAllowed(`/api/cms/media/${filename}`, actor),
+  ]);
+  if (!source || !allowed) return missingMedia();
+
+  const requestedWidth = new URL(request.url).searchParams.get("w");
+  const width = cmsImageWidths.find(size => String(size) === requestedWidth);
+  if (width && record.mime.startsWith("image/") && source.size <= imageByteLimit && !request.headers.has("range")) {
+    const original = await new Response(await source.stream(null, request)).arrayBuffer();
+    const webp = await sharp(original, { limitInputPixels: 40_000_000 })
+      .rotate()
+      .resize({ width, height: width * 2, fit: "inside", withoutEnlargement: true })
+      .webp({ quality: 75 })
+      .toBuffer()
+      .catch(() => null);
+    const resized = webp && webp.length < original.byteLength;
+    const bytes = resized ? Uint8Array.from(webp) : original;
+    return new Response(request.method === "HEAD" ? null : bytes, {
+      headers: { ...privateMediaHeaders, "Content-Type": resized ? "image/webp" : record.mime, "Content-Length": String(bytes.byteLength) },
+    });
+  }
   return respondWithMedia(request, source, record.mime, filename);
 }

@@ -44,7 +44,6 @@ function BusinessRoutes({ content, division }: { content: SiteContent; division?
             return (
             <Link href={route.href} prefetch={false} className="home-route-card" key={route.index}>
               <DivisionCardMedia key={division.routeMedia?.media||route.image} media={division.routeMedia} fallback={route.image} alt={route.imageAlt}/>
-              <span className="home-route-shade" aria-hidden="true" />
               <span className="home-route-number">{route.index}</span>
               <Image className="route-division-logo" src={division.slug === "laser-cutting" ? mainLogo : divisionIdentity[division.slug].logo} alt={`Logo ${division.name}`} width={140} height={120} transparentLogo />
               <div><small>{route.tag}</small><h3>{division.name}</h3><p>{route.text}</p></div>

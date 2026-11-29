@@ -20,10 +20,9 @@ export default function InformasiPage({ articles, intro = defaultArticleIntro }:
     <PublicText><div className="article-index-page" data-static-motion>
       {/* Hero */}
       <PublicSection section="opening"><section className="bg-graphite relative overflow-hidden" aria-labelledby="informasi-hero-heading">
-        {intro.image && <div className="simple-hero-media"><Image src={intro.image} alt="" fill sizes="100vw" loading="eager" className="object-cover"/></div>}
-        <div className="simple-hero-shade" aria-hidden="true" />
+        {intro.image && <div className="simple-hero-media"><Image src={intro.image} alt="" fill sizes="100vw" responsiveHero loading="eager" fetchPriority="high" className="object-cover" /></div>}
         <div className="absolute inset-0 texture-blueprint" aria-hidden="true" />
-        <div className="relative z-10 max-w-[1280px] mx-auto px-6 lg:px-8 pt-8 pb-12">
+        <div className="simple-hero-copy relative z-10 max-w-[1280px] mx-auto px-6 lg:px-8 pt-8 pb-12">
           <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-xs text-white/38 mb-5">
             <Link to="/" className="hover:text-white/65 transition-colors">Beranda</Link>
             <span>/</span>
