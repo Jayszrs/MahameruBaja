@@ -59,6 +59,22 @@ async function change(actor, key, update, before) {
   const current = before || await json(actor.cookie, "/api/admin/content");
   return json(actor.cookie, "/api/admin/content", "PUT", { ...current, [key]: update(structuredClone(current[key])), _base: current });
 }
+const placementPost = { ...initial.socialPosts[0], id: `crud-placement-${runId}`, title: `Penayangan CMS ${runId}`, ownerDivision: "retail-tambun", audience: ["main", "retail-tambun"], published: true };
+const placed = await change(actors[0], "socialPosts", rows => [placementPost, ...rows]);
+assert.deepEqual(placed.socialPosts.find(row => row.id === placementPost.id).audience, placementPost.audience);
+for (const route of ["/", "/sosial-media", "/sosial-media?divisi=retail-tambun"]) {
+  assert((await (await request(null, route)).text()).includes(placementPost.title), route);
+}
+const retailContent = await json(actors[1].cookie, "/api/admin/content");
+await json(actors[1].cookie, "/api/admin/content", "PUT", {
+  ...retailContent, _base: retailContent,
+  socialPosts: retailContent.socialPosts.map(row => row.id === placementPost.id ? { ...row, audience: ["retail-tambun"] } : row),
+}, 403);
+await change(actors[0], "socialPosts", rows => rows.map(row => row.id === placementPost.id ? { ...row, audience: ["retail-tambun"] } : row));
+assert(!(await (await request(null, "/sosial-media")).text()).includes(placementPost.title));
+assert((await (await request(null, "/sosial-media?divisi=retail-tambun")).text()).includes(placementPost.title));
+await change(actors[0], "socialPosts", rows => rows.filter(row => row.id !== placementPost.id));
+
 const keys = ["contacts", "socialAccounts", "socialPosts", "heroSlides", "promotions", "galleryProjects", "heroAnnouncements", "websiteTexts"];
 for (const actor of actors) {
   for (const key of keys) {

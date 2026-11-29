@@ -12,6 +12,15 @@ import { promotionProviderSlug, posterContactMatches } from "../data/popupPoster
 export const emptyReviews = () => ({ rating: 0, reviewCount: null, ratingDate: "Belum dicatat", mapsUrl: "https://maps.google.com/", reviews: [] });
 export const collectionKeys = ["sectionLists", "sectionEdits", "websiteAppearance", "contacts", "reviews", "socialAccounts", "socialPosts", "promotions", "heroSlides", "galleryProjects", "websiteTexts", "heroAnnouncements", "partnerLogos"] as const;
 type Owned = ContentOwnership & { id?: string; division?: string; divisions?: string[]; platform?: string; handle?: string };
+
+export function assertKnownContentSites(row: Owned, knownDivisions: ReadonlySet<string>) {
+  const divisions = [contentOwner(row), ...(row.divisions || [])];
+  if (divisions.some(division => division && !knownDivisions.has(division)) ||
+    row.audience?.some(site => site !== "main" && !knownDivisions.has(site))) {
+    throw new CmsError("Divisi tidak dikenal.");
+  }
+}
+
 export function normalizeOwnership(content: SiteContent): SiteContent {
   const next = structuredClone(content);
   for (const key of collectionKeys) Object.assign(next, { [key]: next[key].map((row: Owned) => {
@@ -64,7 +73,7 @@ export async function mergeScopedContent(current: SiteContent, input: SiteConten
       if (slug && previous && contentOwner(previous) !== slug) throw new CmsError("Konten ini milik divisi lain.", 403);
       if (slug && ((row.ownerDivision !== undefined && row.ownerDivision !== slug) || row.division !== previous?.division && row.division && row.division !== slug || !equal(row.divisions, previous?.divisions) && row.divisions?.some(d => d !== slug) || !equal(row.audience, previous?.audience) && row.audience?.some(d => d !== slug) || previous?.audience !== undefined && !equal(row.audience,previous.audience))) throw new CmsError("Penugasan dan penayangan lintas divisi hanya dapat diatur Super Admin.", 403);
       if (slug) row.ownerDivision = slug;
-      if ([contentOwner(row), ...(row.divisions || []), ...(row.audience || [])].some(d => d && !known.has(d))) throw new CmsError("Divisi tidak dikenal.");
+      assertKnownContentSites(row, known);
       if (key === "promotions" && !equal(row, previous)) {
         const promo = row as SiteContent["promotions"][number];
         const provider = promotionProviderSlug(promo);
