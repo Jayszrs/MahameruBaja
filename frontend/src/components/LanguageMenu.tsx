@@ -1,6 +1,15 @@
 "use client";
-import { useSiteLanguage } from "./SiteLanguageProvider";
+
+import { useSiteLanguage, type SiteLanguage } from "./SiteLanguageProvider";
+
 export default function LanguageMenu() {
- const {language,change,busy,enabled}=useSiteLanguage();
- return <label className="site-language" data-no-translate title={enabled?undefined:"Bahasa tambahan sedang disiapkan"}><span className="language-visible-label">Bahasa / Language</span><select aria-label="Bahasa website" value={language} aria-busy={busy} onChange={event=>change(event.target.value as "id"|"en"|"zh-CN")}><option value="id">ID</option><option value="en" disabled={!enabled}>{enabled?"English":"English · segera"}</option><option value="zh-CN" disabled={!enabled}>{enabled?"中文":"中文 · segera"}</option></select></label>;
+  const { language, change, busy } = useSiteLanguage();
+  return <label className="site-language" data-no-translate>
+    <span className="language-visible-label">Bahasa / Language</span>
+    <select aria-label="Bahasa / Language" value={language} aria-busy={busy} onChange={event => change(event.target.value as SiteLanguage)}>
+      <option value="id" lang="id">ID</option>
+      <option value="en" lang="en">English</option>
+      <option value="zh-CN" lang="zh-CN">简体中文</option>
+    </select>
+  </label>;
 }

@@ -105,8 +105,7 @@
   .site-navbar .navbar-wordmark > div:first-child { font-size:10px; }
 }
 .site-language { display:inline-flex; align-items:center; flex:none; }
-.site-language select { max-width:54px; min-height:40px; border:1px solid #d6dadc; border-radius:4px; color:#202123; background:#fff; font-size:11px; padding:6px; }
-.site-language select:focus { max-width:180px; }
+.site-language select { width:78px; min-height:40px; border:1px solid #d6dadc; border-radius:4px; color:#202123; background:#fff; font-size:11px; padding:6px; }
 .about-engineering { background:#ece9e2; }
 .about-engineering h2 { font:750 clamp(32px,4vw,54px)/1.1 var(--font-display); margin:18px 0; letter-spacing:-.03em; }
 .about-engineering .home-shell > p:not(.industrial-eyebrow) { max-width:65ch; line-height:1.75; color:#50565a; }

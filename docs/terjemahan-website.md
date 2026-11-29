@@ -2,7 +2,9 @@
 
 Selector ID / English / 中文 menerjemahkan teks publik langsung di halaman yang sama. Pilihan disimpan di browser dan dipertahankan saat pindah halaman. Navbar, footer, judul, teks CMS, artikel, label formulir, placeholder, alt gambar, dan konten yang muncul setelah filter ikut diproses. Nilai yang diketik pelanggan, ringkasan privat setelah pengiriman formulir, panel PDF/WhatsApp yang memuat nama berkas, URL, telepon tujuan, dan admin CMS tidak diubah. Tulisan yang menyatu dalam gambar/poster tidak dapat diterjemahkan sebagai teks HTML; unggah aset bahasa lain jika dibutuhkan.
 
-Status 1 November 2026: integrasi disiapkan, **belum diaktifkan karena API key belum tersedia**. Pilihan English / 中文 ditandai “segera” dan belum bisa dipilih sampai key terpasang. Pengujian UI mengaktifkan pilihan hanya pada browser percobaan dengan respons terjemahan tiruan; ini tidak membuktikan koneksi Google aktif.
+English dan Mandarin (Simplified Chinese) bisa dipilih di website publik. Kamus untuk konten yang sudah tersedia dikirim dari `frontend/public/translations`. Browser baru memuat kamus setelah pengguna memilih bahasa tambahan. Kosakata navigasi, layanan potong dan tekuk, serta material baja disesuaikan untuk konteks Mahameru Baja.
+
+Teks baru atau yang diganti di CMS perlu ditambahkan ke kedua kamus agar terjemahannya tersedia di semua browser. Jika Google Cloud Translation aktif, website otomatis meminta terjemahan untuk teks yang belum tercakup di kamus.
 
 ## Mendapatkan key resmi
 
