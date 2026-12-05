@@ -1,6 +1,6 @@
-// Client-supplied artwork, 17 October 2026 (1437 x 1095). Frames display the original sheet
+// Lossless WebP of the client-supplied artwork, 17 October 2026 (1437 x 1095). Frames display the same pixels
 // without redrawing logos or overwriting custom CMS uploads.
-export const corporateLogoSheet = "/images/brand/client-corporate-trio.png";
+export const corporateLogoSheet = "/images/brand/client-corporate-trio.webp";
 const mbiFrame = {
   name: "mbi", viewBox: "458 520 525 530",
   clip: "polygon(600px 520px,830px 520px,983px 600px,983px 1050px,458px 1050px,458px 600px)",

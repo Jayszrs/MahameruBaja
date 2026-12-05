@@ -1,12 +1,10 @@
 "use client";
-import Image, { getImageProps, type ImageProps } from "next/image";
+import Image, { type ImageProps } from "next/image";
 import { useSectionEdit } from "./PublicText";
 import { useId } from "react";
 import { isPublicBlobUrl } from "../data/safeUrls";
 import { cmsImagePath, cmsImageWidths } from "../data/cmsImageSizes";
 import { corporateLogoFrames, corporateLogoSheet } from "../data/corporateLogos";
-const logoSheetProps = getImageProps({ src: corporateLogoSheet, alt: "", width: 1437, height: 1095 }).props;
-const logoSheetSrc = logoSheetProps.srcSet?.split(",")[0].trim().split(/\s+/)[0] || logoSheetProps.src;
 const bundledWebp: Record<string, string> = {
   "/images/cnc-bending-visual-v1.png": "/images/cnc-bending-visual-v1.webp",
   "/images/hero-steel-logistics-v1.png": "/images/hero-steel-logistics-v1.webp",
@@ -36,7 +34,7 @@ export default function CmsImage({ transparentLogo = false, cleanLogo = false, r
       <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  -6 -6 -6 0 17" />
     </filter></defs>}
     {cleanLogo && <defs><filter id={`${filterId}-clean`} colorInterpolationFilters="sRGB"><feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 -4 0 2.5"/><feMorphology operator="erode" radius="0.3"/></filter></defs>}
-    <image href={cleanLogo ? corporateLogoSheet : logoSheetSrc} x="0" y="0" width="1437" height="1095" style={{ clipPath: logo.clip }} filter={cleanLogo ? `url(#${filterId}-clean)` : transparentLogo ? `url(#${filterId})` : undefined} />
+    <image href={corporateLogoSheet} x="0" y="0" width="1437" height="1095" style={{ clipPath: logo.clip }} filter={cleanLogo ? `url(#${filterId}-clean)` : transparentLogo ? `url(#${filterId})` : undefined} />
     {logo.wordmark&&<text className="corporate-logo-wordmark" x="345" y="538" textAnchor="middle" textLength="570" lengthAdjust="spacingAndGlyphs" fill="#d00000" fontSize="68" fontWeight="900" fontFamily="var(--font-archivo), Arial, sans-serif">{logo.wordmark}</text>}
   </svg>;
   if (typeof props.src === "string" && !transparentLogo) {
