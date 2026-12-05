@@ -1,3 +1,5 @@
+export const siteTitleDomain = "mahamerubaja.com";
+
 export function isPreviewSite() {
   return process.env.VERCEL_ENV === "preview" || process.env.SITE_PREVIEW_MODE === "1";
 }

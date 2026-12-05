@@ -1,15 +1,8 @@
 import type { Division } from "./divisionCms";
+import { siteTitleDomain } from "../lib/siteOrigin";
 
-const topics: Record<string, string> = {
-  "retail-tambun": "Toko Besi Tambun Bekasi",
-  "retail-cibitung": "Toko Besi Cibitung Bekasi",
-  "trading-proyek": "Supplier Besi & Baja Proyek Bekasi",
-  "laser-cutting": "Jasa Cutting Laser Tambun & Bekasi",
-  "fabrikasi-erection": "Fabrikasi & Erection Bekasi",
-};
-
-export function divisionSearchTitle(division: Division) {
-  return `${topics[division.slug] || division.label} | ${division.name}`;
+export function divisionSiteTitle(division: Division) {
+  return `${division.name} | ${siteTitleDomain}`;
 }
 
 export function divisionSearchDescription(division: Division) {

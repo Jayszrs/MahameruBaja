@@ -8,15 +8,15 @@ import { connection } from "next/server";
 import { readPublicSiteContent } from "../../../src/lib/siteContentStore";
 import { siteOrigin } from "../../../src/lib/siteOrigin";
 import { divisionBusinessSchema, jsonLd, organizationSchema } from "../../../src/lib/structuredData";
-import { divisionSearchTitle, divisionSearchDescription } from "../../../src/data/divisionSeo";
+import { divisionSearchDescription, divisionSiteTitle } from "../../../src/data/divisionSeo";
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const unit = (await readPublicDivisions()).find((item) => item.slug === slug);
   if (!unit) return {};
-  const title = divisionSearchTitle(unit);
+  const title = divisionSiteTitle(unit);
   const description = divisionSearchDescription(unit);
-  return { title: { absolute: title }, description, alternates: { canonical: `/unit/${slug}` }, openGraph: { siteName: "Mahameru Baja Indonesia", title, description, url: `/unit/${slug}`, images: unit.hero ? [{ url: unit.hero, alt: unit.name }] : [] }, twitter: { card: "summary_large_image", title, description } };
+  return { title: { absolute: title }, description, alternates: { canonical: `/unit/${slug}` }, openGraph: { siteName: unit.name, title, description, url: `/unit/${slug}`, images: unit.hero ? [{ url: unit.hero, alt: unit.name }] : [] }, twitter: { card: "summary_large_image", title, description } };
 }
 export default async function Page({ params }: { params: Promise<{ slug: string }> }) {
   await connection();

@@ -6,7 +6,7 @@ import DivisionSubPage from "../../../../src/screens/DivisionSubPage";
 import { unitSections, unitSectionLabels, type UnitSection } from "../../../../src/data/unitSections";
 
 import { visibleInDivision } from "../../../../src/data/divisionCms";
-import { divisionSearchTitle, divisionSearchDescription } from "../../../../src/data/divisionSeo";
+import { divisionSearchDescription, divisionSiteTitle } from "../../../../src/data/divisionSeo";
 import { siteOrigin } from "../../../../src/lib/siteOrigin";
 import { divisionBusinessSchema, jsonLd, organizationSchema } from "../../../../src/lib/structuredData";
 import { defaultGalleryProjects } from "../../../../src/data/projectGallery";
@@ -16,9 +16,9 @@ export async function generateMetadata({ params }: { params: Promise<Params> }) 
   const { slug, section } = await params;
   const division = (await readPublicDivisions()).find(d => d.slug === slug);
   if (!division || !unitSections.includes(section as UnitSection)) return {};
-  const title = `${unitSectionLabels[section as UnitSection]} | ${divisionSearchTitle(division)}`;
+  const title = `${unitSectionLabels[section as UnitSection]} | ${divisionSiteTitle(division)}`;
   const description = divisionSearchDescription(division);
-  return { title: { absolute: title }, description, alternates: { canonical: `/unit/${slug}/${section}` }, openGraph: { siteName: "Mahameru Baja Indonesia", title, description, url: `/unit/${slug}/${section}`, images: division.hero ? [{ url: division.hero, alt: division.name }] : [] } };
+  return { title: { absolute: title }, description, alternates: { canonical: `/unit/${slug}/${section}` }, openGraph: { siteName: division.name, title, description, url: `/unit/${slug}/${section}`, images: division.hero ? [{ url: division.hero, alt: division.name }] : [] } };
 }
 export default async function Page({ params }: { params: Promise<Params> }) {
   const { slug, section } = await params;

@@ -1,15 +1,17 @@
 import HomePage from "../src/screens/HomePage";
 import { connection } from "next/server";
 import { readPublicSiteContent } from "../src/lib/siteContentStore";
-import { siteOrigin } from "../src/lib/siteOrigin";
+import { siteOrigin, siteTitleDomain } from "../src/lib/siteOrigin";
 import { readPublicDivisions } from "../src/lib/divisionStore";
 import { divisionBusinessSchema, jsonLd, organizationSchema, siteDisplayName, websiteSchema } from "../src/lib/structuredData";
 
+const title = `Mahameru Baja | ${siteTitleDomain}`;
+
 export const metadata = {
-  title: { absolute: "MBI Laser Cutting | Jasa Cutting Laser Bekasi & Tambun" },
+  title: { absolute: title },
   description: "MBI Laser Cutting, Mahameru Baja Indonesia: jasa cutting laser Bekasi dan Tambun, bending plat, fabrikasi, serta material baja. Kirim desain untuk cek proses dan harga.",
   alternates: { canonical: "/" },
-  openGraph: { siteName: siteDisplayName, url: "/", title: "MBI Laser Cutting | Jasa Cutting Laser Bekasi & Tambun", description: "Jasa cutting laser plat, bending, fabrikasi, dan material konstruksi dalam lima divisi Mahameru Baja.", images: [{ url: "/images/laser-cutting-illustration.jpg", width: 1800, height: 1013, alt: "MBI Laser Cutting — ilustrasi proses produksi" }] },
+  openGraph: { siteName: siteDisplayName, url: "/", title, description: "Jasa cutting laser plat, bending, fabrikasi, dan material konstruksi dalam lima divisi Mahameru Baja.", images: [{ url: "/images/laser-cutting-illustration.jpg", width: 1800, height: 1013, alt: "MBI Laser Cutting — ilustrasi proses produksi" }] },
 };
 
 export default async function Page() {

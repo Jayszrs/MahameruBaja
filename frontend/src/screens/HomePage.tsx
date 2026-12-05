@@ -1,4 +1,5 @@
 "use client";
+import { useEffect } from "react";
 import PublicText, { PublicSection } from "../components/PublicText";
 import { useDivisionDirectory } from "../components/DivisionDirectory";
 import Image from "../components/CmsImage";
@@ -63,5 +64,12 @@ function BusinessRoutes({ content, division }: { content: SiteContent; division?
 }
 
 export default function HomePage({ content, division }: { content: SiteContent; division?: Division }) {
+  useEffect(() => {
+    const url = new URL(window.location.href);
+    if (url.searchParams.get("release") !== "168a883") return;
+    url.searchParams.delete("release");
+    window.history.replaceState(null, "", url);
+  }, []);
+
   return <UnifiedHomeContent content={content} division={division}><BusinessRoutes content={content} division={division} /></UnifiedHomeContent>;
 }
