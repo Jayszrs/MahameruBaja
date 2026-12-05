@@ -3,7 +3,7 @@ import PublicText from "../components/PublicText";
 import Image from "../components/CmsImage";
 import { useDivisionDirectory } from "../components/DivisionDirectory";
 
-import { useState } from 'react';
+import { Suspense, useState } from 'react';
 import { Link, useSearchParams } from 'react-router';
 import { useQuotation } from '../context/QuotationContext';
 
@@ -27,8 +27,45 @@ function generateId() {
 
 export default function QuotationPage() {
   const { ready } = useQuotation();
-  return ready ? <QuotationForm /> : <div className="industrial-container quote-cart-loading" role="status">Menyiapkan daftar produk…</div>;
+  if (!ready) return <QuotationLoading />;
+  return <Suspense fallback={<QuotationLoading />}><QuotationForm /></Suspense>;
 }
+
+function QuotationLoading() {
+  return (
+    <PublicText>
+      <QuotationHero />
+      <div className="industrial-container quote-cart-loading" role="status">Menyiapkan daftar produk…</div>
+    </PublicText>
+  );
+}
+
+function QuotationHero() {
+  return (
+    <section className="pt-36 pb-12 bg-navy relative overflow-hidden" aria-labelledby="quotation-hero-heading">
+      <div className="simple-hero-media" aria-hidden="true"><Image src="/images/hero-steel-logistics-v1.png" alt="" fill sizes="100vw" loading="eager" fetchPriority="high" /></div>
+      <div className="simple-hero-copy relative z-10 max-w-[1280px] mx-auto px-6 lg:px-8">
+        <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-xs text-white/40 mb-5">
+          <Link to="/" className="hover:text-white transition-colors">Beranda</Link>
+          <span>/</span>
+          <span className="text-white/70">Minta Penawaran</span>
+        </nav>
+        <div className="flex items-center gap-2 mb-4">
+          <span className="w-5 h-px bg-accent" />
+          <span className="text-[11px] font-semibold tracking-[0.15em] uppercase text-accent">Penawaran</span>
+        </div>
+        <h1 id="quotation-hero-heading" className="text-4xl sm:text-5xl font-extrabold text-white mb-3">
+          Minta Penawaran Material
+        </h1>
+        <p className="text-white/60 max-w-lg text-sm leading-relaxed">
+          Isi formulir di bawah untuk mendapatkan penawaran harga. Tim kami akan merespons melalui WhatsApp sesegera mungkin.
+        </p>
+        <small className="simple-visual-note">Visual ilustrasi pengiriman</small>
+      </div>
+    </section>
+  );
+}
+
 function QuotationForm() {
   const { businessUnits } = useDivisionDirectory();
   const { items } = useQuotation();
@@ -146,28 +183,7 @@ function QuotationForm() {
 
   return (
     <PublicText>
-      {/* Hero */}
-      <section className="pt-36 pb-12 bg-navy relative overflow-hidden" aria-labelledby="quotation-hero-heading">
-        <div className="simple-hero-media" aria-hidden="true"><Image src="/images/hero-steel-logistics-v1.png" alt="" fill sizes="100vw" loading="eager" fetchPriority="high" /></div>
-        <div className="simple-hero-copy relative z-10 max-w-[1280px] mx-auto px-6 lg:px-8">
-          <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-xs text-white/40 mb-5">
-            <Link to="/" className="hover:text-white transition-colors">Beranda</Link>
-            <span>/</span>
-            <span className="text-white/70">Minta Penawaran</span>
-          </nav>
-          <div className="flex items-center gap-2 mb-4">
-            <span className="w-5 h-px bg-accent" />
-            <span className="text-[11px] font-semibold tracking-[0.15em] uppercase text-accent">Penawaran</span>
-          </div>
-          <h1 id="quotation-hero-heading" className="text-4xl sm:text-5xl font-extrabold text-white mb-3">
-            Minta Penawaran Material
-          </h1>
-          <p className="text-white/60 max-w-lg text-sm leading-relaxed">
-            Isi formulir di bawah untuk mendapatkan penawaran harga. Tim kami akan merespons melalui WhatsApp sesegera mungkin.
-          </p>
-          <small className="simple-visual-note">Visual ilustrasi pengiriman</small>
-        </div>
-      </section>
+      <QuotationHero />
 
       <section className="py-12 bg-surface" aria-label="Form Penawaran">
         <div className="max-w-[860px] mx-auto px-6 lg:px-8">
