@@ -64,11 +64,7 @@ export const metadata: Metadata = {
   verification: process.env.GOOGLE_SITE_VERIFICATION ? { google: process.env.GOOGLE_SITE_VERIFICATION } : undefined,
   applicationName: siteDisplayName,
   icons: {
-    icon: [
-      { url: "/favicon.png", sizes: "96x96", type: "image/png" },
-      { url: "/favicon.ico", sizes: "16x16 32x32 48x48 64x64", type: "image/x-icon" },
-    ],
-    shortcut: "/favicon.ico",
+    icon: { url: "/favicon.png", sizes: "96x96", type: "image/png" },
     apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
   },
   openGraph: {

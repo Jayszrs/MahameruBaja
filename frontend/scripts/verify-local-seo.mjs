@@ -48,7 +48,7 @@ try {
       assert.equal(website?.name, "Mahameru Baja");
       assert(website.alternateName.includes("Mahameru"));
     }
-    assert(data.icons.includes('/favicon.ico') && data.icons.includes('/favicon.png'), `${route} static brand favicons`);
+    assert.deepEqual(data.icons, ["/favicon.png"], `${route} declares the Mahameru Baja favicon`);
     assert(data.serviceLinks.length >= 8 && data.serviceLinks.every(link => /bekasi/i.test(link.text)), `${route} useful Bekasi service links`);
     if (route.startsWith('/unit/')) assert.match(data.title, /bekasi/i, `${route} local title`);
     const businesses = data.graph.filter(node => ["HardwareStore", "LocalBusiness"].includes(node["@type"]));

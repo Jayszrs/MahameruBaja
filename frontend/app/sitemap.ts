@@ -14,12 +14,17 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const lastModified: Partial<Record<string, string>> = {
     "": "2026-12-06T00:00:00+07:00",
     "/tentang-kami": "2026-12-06T00:00:00+07:00",
-    "/jasa": "2026-11-01T00:00:00+07:00",
+    "/jasa": "2026-12-06T00:00:00+07:00",
+    "/unit/laser-cutting/layanan": "2026-12-06T00:00:00+07:00",
+    "/unit/fabrikasi-erection/layanan": "2026-12-06T00:00:00+07:00",
   };
   return [
     ...staticPaths.map((path) => ({ url: `${base}${path}`, lastModified: lastModified[path], changeFrequency: "weekly" as const, priority: path === "" ? 1 : 0.8 })),
     ...divisions.map((division) => ({ url: `${base}/unit/${division.slug}`, changeFrequency: "monthly" as const, priority: 0.85 })),
-    ...divisions.flatMap(d => ["tentang", d.kind === "material" ? "produk" : "layanan", "galeri", "kontak"].map(section => ({ url: `${base}/unit/${d.slug}/${section}`, changeFrequency: "monthly" as const, priority: 0.7 }))),
+    ...divisions.flatMap(d => ["tentang", d.kind === "material" ? "produk" : "layanan", "galeri", "kontak"].map(section => {
+      const path = `/unit/${d.slug}/${section}`;
+      return { url: `${base}${path}`, lastModified: lastModified[path], changeFrequency: "monthly" as const, priority: 0.7 };
+    })),
     ...products.map((product) => ({ url: `${base}/produk/${product.slug}`, changeFrequency: "weekly" as const, priority: 0.7 })),
     ...articles.map((article) => ({ url: `${base}/informasi/${article.slug}`, changeFrequency: "monthly" as const, priority: 0.6 })),
   ];
