@@ -223,7 +223,7 @@ try {
   check(!adminRequestOrigin(originRequest("https://cms.example.test/api/admin/login", "https://cms.example.test/path")), "non-origin URL rejected");
   check(!adminRequestOrigin(new Request("https://cms.example.test/api/admin/login", { headers: { host: "cms.example.test" } })), "missing Origin rejected for mutation");
   check(!adminRequestOrigin(new Request("https://cms.example.test/api/admin/login", { headers: { host: "cms.example.test", origin: "https://attacker.example.test", "x-forwarded-host": "attacker.example.test" } })), "untrusted forwarded host cannot authorize foreign Origin");
-  check(adminRequestOrigin(originRequest("https://preview-example.vercel.app/api/admin/login", "https://preview-example.vercel.app")) === "https://preview-example.vercel.app", "Vercel alias same origin accepted");
+  check(adminRequestOrigin(originRequest("https://preview.example.test/api/admin/login", "https://preview.example.test")) === "https://preview.example.test", "Preview alias same origin accepted");
   console.log(`Admin auth/security unit checks passed: ${checks}`);
 } finally {
   for (const [name, value] of Object.entries(previous)) { if (value === undefined) delete process.env[name]; else process.env[name] = value; }

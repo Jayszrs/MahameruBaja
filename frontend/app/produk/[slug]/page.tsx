@@ -4,12 +4,20 @@ import { connection } from "next/server";
 import ProductDetailPage from "../../../src/screens/ProductDetailPage";
 import { products } from "../../../src/data/products";
 import { resolvedInventoryProducts } from "../../../src/data/inventory";
+import { readPublicDivisions } from "../../../src/lib/divisionStore";
 
 export function generateStaticParams() { return products.map((product) => ({ slug: product.slug })); }
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const product = resolvedInventoryProducts((await readPublicSiteContent()).inventory).find(product => product.slug === slug);
-  return product ? { title: product.name, description: product.description, alternates: { canonical: `/produk/${product.slug}` } } : {};
+  const [{ inventory }, divisions] = await Promise.all([readPublicSiteContent(), readPublicDivisions()]);
+  const listed = inventory.filter(item => item.listed);
+  const product = resolvedInventoryProducts(inventory).find(item => item.slug === slug && listed.some(row => row.productId === item.id));
+  if (!product) return {};
+  const stores = divisions.filter(division => division.slug.startsWith("retail-") && listed.some(item => item.productId === product.id && item.division === division.slug));
+  const title = `${product.name} | Mahameru Baja`;
+  const description = stores.length ? `${product.name} di katalog Mahameru Baja. Cek stok dan harga melalui ${stores.map(store => store.name).join(" atau ")}.` : product.description;
+  const url = `/produk/${product.slug}`;
+  return { title: { absolute: title }, description, alternates: { canonical: url }, openGraph: { siteName: "Mahameru Baja Indonesia", title, description, url } };
 }
 export default async function Page({ params, searchParams }: { params: Promise<{ slug: string }>; searchParams: Promise<{ unit?: string }> }) {
   await connection();

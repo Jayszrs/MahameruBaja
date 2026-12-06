@@ -8,7 +8,7 @@ Revisi 1 November 2026:
 - Nama situs yang diajukan lewat `WebSite` dan Open Graph adalah **MBI Laser Cutting**, dengan alternatif MBI Laser, Mahameru Baja, dan Mahameru Baja Indonesia. Judul beranda/Jasa menyebut jasa cutting laser Bekasi & Tambun. Nama perusahaan Mahameru Baja Indonesia tetap digunakan untuk identitas organisasi.
 - Logo organisasi memakai aset MBI 180 × 180 yang sudah ada. Favicon PNG 96 × 96 dan ICO tetap memakai URL stabil dan diperiksa dapat diakses Googlebot-Image. Sitemap menandai perubahan beranda dan Jasa pada tanggal revisi, tanpa mengubah tanggal halaman lain secara palsu.
 
-Search Console diperiksa melalui properti `https://mahamerubaja.vercel.app/`; beranda tercatat “URL ada di Google / Halaman diindeks”. Setelah deployment, ajukan pengindeksan ulang untuk beranda dan Jasa. Pengajuan crawl bukan jaminan peringkat atau perubahan logo/nama pada hari yang sama. Nama generik “Jasa Cutting Laser” tidak dipakai sebagai pengganti identitas merek.
+Search Console diperiksa melalui properti deployment lama; beranda tercatat “URL ada di Google / Halaman diindeks”. Setelah deployment, ajukan pengindeksan ulang untuk beranda dan Jasa. Pengajuan crawl bukan jaminan peringkat atau perubahan logo/nama pada hari yang sama. Nama generik “Jasa Cutting Laser” tidak dipakai sebagai pengganti identitas merek.
 
 Rujukan Google: [nama situs](https://developers.google.com/search/docs/appearance/site-names), [favicon](https://developers.google.com/search/docs/appearance/favicon-in-search).
 

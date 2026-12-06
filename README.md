@@ -28,9 +28,9 @@ Untuk mengerjakan tampilan saja, jalankan `npm run dev:web`; API Fastify dan Pos
 
 Untuk setup lengkap, keputusan hosting, environment variables, backup, dan checklist go-live, baca [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
 
-Preview Next.js di Vercel sudah disiapkan. URL, cara deploy ulang, dan batasan preview tercatat di [docs/VERCEL_PREVIEW.md](docs/VERCEL_PREVIEW.md).
+Website produksi berjalan di DomaiNesia pada [mahamerubaja.com](https://mahamerubaja.com). Portal CMS tersedia di [mahamerubaja.com/admin/login](https://mahamerubaja.com/admin/login).
 
-CMS artikel tersedia di `/admin/artikel`: editor visual, draf/terbit, gambar, dan pratinjau. Konten artikel memakai private Blob pada Vercel dan JSON pada lokal, tanpa PostgreSQL. Panduan penggunaan dan penyimpanan: [docs/CMS_ARTICLES.md](docs/CMS_ARTICLES.md).
+CMS artikel tersedia di `/admin/artikel`: editor visual, draf/terbit, gambar, dan pratinjau. Produksi menyimpan konten artikel dan media di direktori CMS persisten. Panduan penggunaan dan penyimpanan: [docs/CMS_ARTICLES.md](docs/CMS_ARTICLES.md).
 
 Portal `/admin` memakai dashboard dan sidebar bersama dengan lima kategori yang dapat dibuka/ditutup. Navigasi, filter, serta perlindungan perubahan belum disimpan dijelaskan di [docs/ADMIN_WORKSPACE.md](docs/ADMIN_WORKSPACE.md).
 

@@ -3,8 +3,8 @@ import assert from "node:assert/strict";
 import { createHash, randomUUID } from "node:crypto";
 import { readFile, writeFile } from "node:fs/promises";
 
-const base = "https://mahameru-baja-preview.vercel.app";
-assert(process.env.ARTICLE_PREVIEW_EMAIL && process.env.ARTICLE_PREVIEW_PASSWORD, "Provide preview credentials through environment variables.");
+assert(process.env.ARTICLE_PREVIEW_URL && process.env.ARTICLE_PREVIEW_EMAIL && process.env.ARTICLE_PREVIEW_PASSWORD, "Provide the preview URL and credentials through environment variables.");
+const base = new URL(process.env.ARTICLE_PREVIEW_URL).origin;
 const login = await fetch(base + "/api/admin/login", { method: "POST", redirect: "manual", headers: { Origin: base }, body: new URLSearchParams({ email: process.env.ARTICLE_PREVIEW_EMAIL, password: process.env.ARTICLE_PREVIEW_PASSWORD }) });
 const cookie = login.headers.get("set-cookie")?.split(";")[0];
 assert(cookie?.startsWith("mbi_admin_session="), `Preview login failed (${login.status}).`);

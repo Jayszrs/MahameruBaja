@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import { createRequire } from "node:module";
 import { createHash } from "node:crypto";
-assert(process.env.ARTICLE_PREVIEW_EMAIL && process.env.ARTICLE_PREVIEW_PASSWORD);
-const base="https://mahameru-baja-preview.vercel.app";
+assert(process.env.ARTICLE_PREVIEW_URL && process.env.ARTICLE_PREVIEW_EMAIL && process.env.ARTICLE_PREVIEW_PASSWORD, "Provide the preview URL and credentials through environment variables.");
+const base=new URL(process.env.ARTICLE_PREVIEW_URL).origin;
 const {chromium}=createRequire(import.meta.url)(process.env.ARTICLE_PLAYWRIGHT_MODULE||"playwright");
 const browser=await chromium.launch({headless:true,args:["--no-sandbox"]});
 const context=await browser.newContext({viewport:{width:1440,height:1000}});
@@ -29,5 +29,5 @@ await page.setViewportSize({width:390,height:900});await page.getByRole("button"
 await page.getByRole("dialog",{name:"Navigasi admin",exact:true}).waitFor();await page.screenshot({path:"/artifacts/preview-admin-mobile.png"});await page.keyboard.press("Escape");
 assert.deepEqual([await read("/api/admin/content"),await read("/api/admin/requests"),await read("/api/admin/articles"),await read("/api/admin/divisions"),await read("/api/admin/accounts")].map(hash),baseline);
 assert.deepEqual(errors,[]);
-console.log("Vercel admin verified: dashboard metrics, 18 views, division profiles, account management, desktop/mobile sidebar; CMS data unchanged (read-only check).");
+console.log("Preview admin verified: dashboard metrics, 18 views, division profiles, account management, desktop/mobile sidebar; CMS data unchanged (read-only check).");
 await browser.close();

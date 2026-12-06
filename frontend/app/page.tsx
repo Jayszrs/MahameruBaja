@@ -6,12 +6,13 @@ import { readPublicDivisions } from "../src/lib/divisionStore";
 import { divisionBusinessSchema, jsonLd, organizationSchema, siteDisplayName, websiteSchema } from "../src/lib/structuredData";
 
 const title = `Mahameru Baja | ${siteTitleDomain}`;
+const description = "Mahameru Baja melayani pembelian besi dan baja, suplai material proyek, serta jasa cutting laser, bending plat, dan fabrikasi di Bekasi, Tambun, dan Cibitung.";
 
 export const metadata = {
   title: { absolute: title },
-  description: "MBI Laser Cutting, Mahameru Baja Indonesia: jasa cutting laser Bekasi dan Tambun, bending plat, fabrikasi, serta material baja. Kirim desain untuk cek proses dan harga.",
+  description,
   alternates: { canonical: "/" },
-  openGraph: { siteName: siteDisplayName, url: "/", title, description: "Jasa cutting laser plat, bending, fabrikasi, dan material konstruksi dalam lima divisi Mahameru Baja.", images: [{ url: "/images/laser-cutting-illustration.jpg", width: 1800, height: 1013, alt: "MBI Laser Cutting — ilustrasi proses produksi" }] },
+  openGraph: { siteName: siteDisplayName, url: "/", title, description, images: [{ url: "/images/laser-cutting-illustration.jpg", width: 1800, height: 1013, alt: "MBI Laser Cutting — ilustrasi proses produksi" }] },
 };
 
 export default async function Page() {

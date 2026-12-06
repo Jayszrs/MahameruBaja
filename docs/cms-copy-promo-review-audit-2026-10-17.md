@@ -12,9 +12,9 @@ Date: 17 October 2026. This follow-up supersedes the Git connection and remainin
 
 ## Changes already applied to live CMS data
 
-Target: `jaelanisurya8-7843/mahamerubaja`, `https://mahamerubaja.vercel.app`.
+Target saat audit: deployment lama `jaelanisurya8-7843/mahamerubaja`.
 
-1. Restored 34 missing main-site quotations from the old public deployment at `https://mahameru-baja-preview.vercel.app`. It exposed 35 source quotations; 36 are now saved because an additional existing quotation was preserved. Main summary remains 4.5 / 125, with source snapshot date 6 October 2026. This is not a claim that 125 quotation texts were recovered.
+1. Restored 34 missing main-site quotations from the previous preview deployment. It exposed 35 source quotations; 36 are now saved because an additional existing quotation was preserved. Main summary remains 4.5 / 125, with source snapshot date 6 October 2026. This is not a claim that 125 quotation texts were recovered.
 2. Garuda already had its three available source quotations and 5.0 / 43 summary dated 10 October. They were verified and preserved, not replaced or fabricated.
 3. Enabled `showInBanner` on the four published `client-poster-*` records. Total promotion records remained 12. Status, audience, dates, image, text and action targets were unchanged.
 

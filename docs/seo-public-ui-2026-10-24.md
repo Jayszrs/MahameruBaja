@@ -4,9 +4,9 @@ Hero beranda memakai satu foto/video sebagai latar penuh dengan tulisan di atasn
 
 Poster yang dibuka pengunjung dan pratinjau CMS menggunakan komponen yang sama: gambar utuh mengisi lebar popup, tombol tutup mengambang, dan caption gelap yang ringkas di bawah gambar. Detail kontak/ketentuan dibuka sesuai kebutuhan. Ukuran dialog mengikuti rasio asli gambar dan viewport. Error Next Image pada foto sosial diperbaiki dengan memindahkan dimensi crop ke pembungkus gambar. Gambar `fill` tetap menggunakan ukuran 100% sesuai kontrak Next.js.
 
-## Hasil pemeriksaan domain yang sedang aktif
+## Hasil pemeriksaan deployment Oktober 2026
 
-Pemeriksaan HTTP publik pada `https://mahamerubaja.vercel.app` tanggal 24 Oktober 2026:
+Pemeriksaan HTTP publik pada deployment lama tanggal 24 Oktober 2026:
 
 - Beranda, `robots.txt`, dan `sitemap.xml` menjawab HTTP 200.
 - Canonical dan sitemap menggunakan domain Vercel tersebut.
@@ -17,14 +17,11 @@ Kode sekarang memberi judul beranda yang memuat Mahameru Baja, toko besi, dan ja
 
 ## Verifikasi Google Search Console
 
-Screenshot pengguna memperlihatkan properti `mahameru.vercel.app`. Alamat itu berbeda dari website yang diperiksa, `mahamerubaja.vercel.app`. Verifikasi harus memakai properti untuk alamat website yang benar.
+Screenshot saat audit memperlihatkan properti yang berbeda dari deployment yang diperiksa. Untuk website aktif, gunakan properti Search Console `mahamerubaja.com`.
 
-Untuk subdomain Vercel saat ini:
-
-1. Tambahkan properti **URL-prefix** `https://mahamerubaja.vercel.app/`.
-2. Pilih metode **HTML tag**. Cocokkan nilai `content` dengan token pada konfigurasi `GOOGLE_SITE_VERIFICATION`. Token DNS yang diberikan sudah dipasang sebagai nilai awal, tetapi token metode HTML harus dipastikan dari Search Console; kode tidak dapat menjamin bahwa token dari metode DNS diterima oleh metode HTML.
-3. Meta `google-site-verification` sudah teramati pada HTML publik tanggal 25 Oktober. Pastikan token cocok dengan metode HTML tag pada properti yang benar, lalu lanjutkan **Verifikasi** di Search Console.
-4. Kirim `https://mahamerubaja.vercel.app/sitemap.xml`, lalu gunakan Inspeksi URL untuk meminta pengindeksan beranda, produk, dan jasa.
+1. Buka properti domain `mahamerubaja.com` di Search Console.
+2. Gunakan verifikasi DNS TXT untuk properti domain.
+3. Kirim `https://mahamerubaja.com/sitemap.xml`, lalu gunakan Inspeksi URL untuk beranda, produk, dan jasa.
 
 Properti **Domain** memerlukan verifikasi DNS. Menaruh string TXT dalam HTML atau membuat file `.txt` pada website tidak memasang record DNS. Referensi resmi: [metode verifikasi Search Console](https://support.google.com/webmasters/answer/9008080?hl=en).
 
@@ -32,7 +29,7 @@ Kesiapan teknis dan permintaan pengindeksan tidak menjamin website langsung munc
 
 ## Migrasi hosting
 
-Atur `NEXT_PUBLIC_SITE_URL` ke origin domain resmi, misalnya `https://domain-resmi.example`, dan `GOOGLE_SITE_VERIFICATION` ke token properti baru. Lalu build dan deploy ulang. Canonical, structured data, `robots.txt`, dan sitemap mengambil origin dari konfigurasi yang sama. Domain Vercel saat ini menjadi fallback saat konfigurasi origin belum diisi. `VERCEL_ENV=preview` dan `SITE_PREVIEW_MODE=1` tetap melarang pengindeksan untuk lingkungan review.
+Atur `NEXT_PUBLIC_SITE_URL` ke `https://mahamerubaja.com` lalu build dan deploy ulang. Canonical, structured data, `robots.txt`, dan sitemap mengambil origin dari konfigurasi yang sama. Domain resmi juga dipakai saat konfigurasi origin kosong. `SITE_PREVIEW_MODE=1` melarang pengindeksan untuk lingkungan review.
 
 Tidak ada deployment, perubahan DNS, atau tindakan pada akun Search Console dalam pekerjaan ini.
 

@@ -15,7 +15,7 @@ Masuk melalui `/admin/login`, lalu pilih **Artikel & panduan** atau buka `/admin
 
 Artikel dipisahkan dari kontak, ulasan, sosial, promo, dan permintaan. Data awal berasal dari artikel yang sudah dilacak Git, tanpa mengubah URL. Data awal hanya digunakan jika penyimpanan belum ada; menghapus semua artikel tidak mengembalikan data awal.
 
-- Vercel: snapshot private Blob pada key `articles`, menggunakan `BLOB_READ_WRITE_TOKEN` yang sudah terhubung ke CMS. Tidak perlu PostgreSQL atau migrasi database.
+- DomaiNesia: `articles.json` dan media artikel disimpan dalam `CMS_DATA_DIR` yang persisten.
 - Lokal: `articles.json` dan direktori `article-media` dalam `CMS_DATA_DIR`, atau `.cms-data` pada working directory frontend.
 - Docker: `CMS_DATA_DIR=/app/cms-data` dan volume `cms_data` dipasang pada `/app/cms-data`, bersama koleksi CMS lainnya. Jika instalasi lama memakai `/app/frontend/.cms-data`, cadangkan dan pindahkan datanya sebelum memakai konfigurasi ini; jangan menghapus volume lama.
 - Gambar JPG, PNG, atau WebP maksimal 4 MB disimpan private. Route `/api/articles/media/[id]` menayangkan gambar terbit dan memberikan akses gambar draf hanya bagi admin. Cache media dinonaktifkan agar gambar berhenti tersedia setelah artikelnya ditarik.

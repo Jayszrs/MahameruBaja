@@ -1,12 +1,12 @@
 # New-account deployment, 17 October 2026
 
+Historical deployment record. The production website has since moved to [mahamerubaja.com](https://mahamerubaja.com) on DomaiNesia.
+
 ## Destination
 
 - Account: `jaelanisurya8@gmail.com`
 - Team: `jaelanisurya8-7843` (`team_hdMmwgGaasI62wzS4MNvu36N`)
 - Project: `mahamerubaja` (`prj_Vsf4V9tO1vcb7JOt4OVaINdy1uYV`)
-- Production: https://mahamerubaja.vercel.app
-- CMS: https://mahamerubaja.vercel.app/admin/login
 - Private Blob: `mahamerubaja-cms` (`store_O4gI1JT44sxNtslM`), Singapore.
 - Successful deployment: `dpl_CTiZNufVWLCz5H8qsNx4mSsYu68u`, READY, production, build duration 26.795 seconds.
 - Source: local checkout based on `97a489d`, including uncommitted readability/logo revisions and the Blob ETag fix. No commit or push was made.

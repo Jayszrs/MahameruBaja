@@ -5,7 +5,7 @@ import { mkdir } from "node:fs/promises";
 const require = createRequire(import.meta.url);
 const { chromium } = require(process.env.ARTICLE_PLAYWRIGHT_MODULE || "playwright");
 const base = process.env.PUBLIC_QA_URL || "http://localhost:3000";
-const canonicalOrigin = process.env.SEO_CANONICAL_ORIGIN || "https://mahamerubaja.vercel.app";
+const canonicalOrigin = process.env.SEO_CANONICAL_ORIGIN || "https://mahamerubaja.com";
 const artifacts = process.env.PUBLIC_QA_ARTIFACT_DIR || "tmp/local-seo";
 await mkdir(artifacts, { recursive: true });
 const browser = await chromium.launch({ headless: true, ...(process.env.PUBLIC_QA_CHROME ? { executablePath: process.env.PUBLIC_QA_CHROME } : {}) });

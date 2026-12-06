@@ -44,7 +44,7 @@ Exact old project metadata from the existing frontend link:
 
 - Project `mahamerubaja`, ID `prj_z2n9svSdNTYKxVYAaPpyEXJqQ6o7`.
 - Team ID `team_IC7xUwpdXaeEyGYQhHEvQf3d`.
-- User-specified domain `mahameru-baja-preview.vercel.app`.
+- The user-specified preview deployment at the time of this test.
 
 The authenticated CLI account/team is the new `jaelanisurya8-7843`; its team inventory contains only that team. A read-only API lookup using the exact old project ID and explicit old teamId was denied/unavailable. The Vercel connector's user lookup also returned not-found. The user approved removal but has not yet confirmed connecting the old account. A Vercel integration was suggested to enable that connection; no installation/authentication success is claimed.
 

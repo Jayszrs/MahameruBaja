@@ -35,9 +35,9 @@ Implemented locally; not deployed or visually approved.
 
 ## Old Vercel project — NOT deleted
 
-Requested domain: `mahameru-baja-preview.vercel.app`, old account `jaelanisuryasaputra@gmail.com`, project `prj_z2n9svSdNTYKxVYAaPpyEXJqQ6o7`, team `team_IC7xUwpdXaeEyGYQhHEvQf3d`.
+Requested preview deployment: old account `jaelanisuryasaputra@gmail.com`, project `prj_z2n9svSdNTYKxVYAaPpyEXJqQ6o7`, team `team_IC7xUwpdXaeEyGYQhHEvQf3d`.
 
-Follow-up: the newly connected Vercel app now authenticates as `jaelanisuryasaputra@gmail.com` / `jayszrs` with the exact old team as default. Its project and domain endpoints verified the ID, owning team, and the single domain `mahameru-baja-preview.vercel.app`. CLI authentication is still the new account and must not be used for deletion.
+Follow-up: the newly connected Vercel app now authenticates as `jaelanisuryasaputra@gmail.com` / `jayszrs` with the exact old team as default. Its project and domain endpoints verified the ID, owning team, and the preview alias at the time. CLI authentication is still the new account and must not be used for deletion.
 
 The connector's supported deletion operation returns `status: requires_user_action` and `mutationExecuted: false`. It requires the user to review and confirm deletion in Vercel, at:
 https://vercel.com/d?to=%2Fjaelanisuryasaputra-2719s-projects%2Fmahamerubaja%2Fsettings%2Fgeneral%23delete-project&title=Review+in+Vercel

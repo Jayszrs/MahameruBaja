@@ -1,5 +1,7 @@
 # Menjalankan dan hosting Mahameru
 
+Website produksi di DomaiNesia memakai Node.js 22 dan CMS berbasis file pada penyimpanan persisten. Gunakan `https://mahamerubaja.com` untuk website, sitemap, dan inspeksi URL di Search Console. Portal CMS berada di `https://mahamerubaja.com/admin/login`. Instruksi Docker di bawah berlaku untuk menjalankan stack lengkap bersama Fastify dan PostgreSQL.
+
 Panduan revisi 10 Oktober 2026. Stack tidak mewajibkan Supabase Pro atau database berlangganan: PostgreSQL dapat dijalankan sendiri bersama Docker. Lihat [audit notulensi](NOTULENSI-2026-10-10.md) untuk fitur yang sudah tersedia dan yang masih menunggu data klien.
 
 ## Local PowerShell — UI dan CMS
