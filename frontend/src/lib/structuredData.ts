@@ -1,6 +1,6 @@
 import type { Division } from "../data/divisionCms";
-export const siteDisplayName = "MBI Laser Cutting";
-export const siteAlternateNames = ["MBI Laser", "Mahameru Baja", "Mahameru Baja Indonesia"];
+export const siteDisplayName = "Mahameru Baja";
+const siteAlternateNames = ["Mahameru Baja Indonesia", "Mahameru"];
 
 export function jsonLd(value: unknown) {
   return JSON.stringify(value).replace(/</g, "\\u003c");
@@ -11,7 +11,7 @@ export function organizationSchema(base: string) {
     "@type": "Organization",
     "@id": `${base}/#organization`,
     name: "Mahameru Baja Indonesia",
-    alternateName: ["Mahameru Baja", "MBI"],
+    alternateName: [siteDisplayName, "Mahameru", "MBI"],
     url: base,
     logo: {"@type":"ImageObject",url:`${base}/apple-touch-icon.png`,width:180,height:180,caption:"Logo MBI — Mahameru Baja Indonesia"},
   };

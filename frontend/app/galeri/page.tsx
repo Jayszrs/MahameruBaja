@@ -5,7 +5,7 @@ import { readPublicSiteContent } from "../../src/lib/siteContentStore";
 import { readPublicDivisions } from "../../src/lib/divisionStore";
 import { readPublishedArticles } from "../../src/lib/articleStore";
 import { collectWebsitePhotos } from "../../src/data/websitePhotos";
-export const metadata = { title: "Galeri Kegiatan Mahameru Baja", description: "Album kegiatan dan kebersamaan tim Mahameru Baja Indonesia.", alternates: { canonical: "/galeri" } };
+export const metadata = { title: "Galeri Kegiatan", description: "Album kegiatan dan kebersamaan tim Mahameru Baja Indonesia.", alternates: { canonical: "/galeri" } };
 export default async function Page() {
   const [content, divisions, articles] = await Promise.all([readPublicSiteContent(), readPublicDivisions(), readPublishedArticles()]);
   const photos = collectWebsitePhotos(content, divisions, articles).filter(photo => !photo.categories.some(category => ["Logo & identitas", "Tim", "Promosi"].includes(category)));

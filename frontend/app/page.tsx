@@ -5,14 +5,14 @@ import { siteOrigin, siteTitleDomain } from "../src/lib/siteOrigin";
 import { readPublicDivisions } from "../src/lib/divisionStore";
 import { divisionBusinessSchema, jsonLd, organizationSchema, siteDisplayName, websiteSchema } from "../src/lib/structuredData";
 
-const title = `Mahameru Baja | ${siteTitleDomain}`;
-const description = "Mahameru Baja melayani pembelian besi dan baja, suplai material proyek, serta jasa cutting laser, bending plat, dan fabrikasi di Bekasi, Tambun, dan Cibitung.";
+const title = `${siteDisplayName} | ${siteTitleDomain}`;
+const description = "Mahameru Baja Indonesia adalah toko besi dan baja di Tambun dan Cibitung, Bekasi. Lihat katalog material proyek, jasa cutting laser, bending plat, dan fabrikasi.";
 
 export const metadata = {
   title: { absolute: title },
   description,
   alternates: { canonical: "/" },
-  openGraph: { siteName: siteDisplayName, url: "/", title, description, images: [{ url: "/images/laser-cutting-illustration.jpg", width: 1800, height: 1013, alt: "MBI Laser Cutting — ilustrasi proses produksi" }] },
+  openGraph: { siteName: siteDisplayName, url: "/", title, description, images: [{ url: "/images/steel-indonesia/toko-mahameru.jpg", alt: "Toko Besi Mahameru Baja di Tambun, Bekasi" }] },
 };
 
 export default async function Page() {

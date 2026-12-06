@@ -42,7 +42,12 @@ try {
     assert.equal(data.headings.length, 1, `${route} has one server-rendered h1`);
     assert(data.description && data.graph.length > 0, `${route} metadata and JSON-LD`);
     assert(!/noindex/i.test(data.robots), `${route} indexable`);
-    assert.equal(data.siteName, ["/","/jasa"].includes(route)?"MBI Laser Cutting":"Mahameru Baja Indonesia", `${route} uses the business site name`);
+    assert.equal(data.siteName, "Mahameru Baja", `${route} uses the business site name`);
+    if (route === "/") {
+      const website = data.graph.find(node => node["@type"] === "WebSite");
+      assert.equal(website?.name, "Mahameru Baja");
+      assert(website.alternateName.includes("Mahameru"));
+    }
     assert(data.icons.includes('/favicon.ico') && data.icons.includes('/favicon.png'), `${route} static brand favicons`);
     assert(data.serviceLinks.length >= 8 && data.serviceLinks.every(link => /bekasi/i.test(link.text)), `${route} useful Bekasi service links`);
     if (route.startsWith('/unit/')) assert.match(data.title, /bekasi/i, `${route} local title`);

@@ -57,11 +57,11 @@ export const metadata: Metadata = {
   robots: isPreviewSite() ? { index: false, follow: false } : undefined,
   metadataBase: new URL(siteUrl),
   title: {
-    default: "MBI Laser Cutting | Jasa Cutting Laser Bekasi & Tambun",
-    template: "%s | MBI Laser Cutting",
+    default: siteDisplayName,
+    template: `%s | ${siteDisplayName}`,
   },
   description: "Retail besi, supplier material proyek, laser cutting, bending, fabrikasi, dan erection di Tambun, Cibitung, dan Bekasi.",
-  verification: { google: process.env.GOOGLE_SITE_VERIFICATION || "e5pMHAECF9BZQf04S3uJAhmre9xFHY8eTPfEAgap_sA" },
+  verification: process.env.GOOGLE_SITE_VERIFICATION ? { google: process.env.GOOGLE_SITE_VERIFICATION } : undefined,
   applicationName: siteDisplayName,
   icons: {
     icon: [

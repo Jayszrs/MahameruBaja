@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 import ArticleDetailPage from "../../../src/screens/ArticleDetailPage";
 import { readPublishedArticles } from "../../../src/lib/articleStore";
 import { siteOrigin } from "../../../src/lib/siteOrigin";
-import { jsonLd, organizationSchema } from "../../../src/lib/structuredData";
+import { jsonLd, organizationSchema, siteDisplayName } from "../../../src/lib/structuredData";
 
 export const dynamic = "force-dynamic";
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
@@ -14,7 +14,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     description: article.excerpt,
     alternates: { canonical: `/informasi/${article.slug}` },
     openGraph: {
-      siteName: "Mahameru Baja Indonesia",
+      siteName: siteDisplayName,
       title: article.title,
       description: article.excerpt,
       type: "article",

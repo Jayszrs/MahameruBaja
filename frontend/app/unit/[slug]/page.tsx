@@ -7,7 +7,7 @@ import { visibleInDivision } from "../../../src/data/divisionCms";
 import { connection } from "next/server";
 import { readPublicSiteContent } from "../../../src/lib/siteContentStore";
 import { siteOrigin } from "../../../src/lib/siteOrigin";
-import { divisionBusinessSchema, jsonLd, organizationSchema } from "../../../src/lib/structuredData";
+import { divisionBusinessSchema, jsonLd, organizationSchema, siteDisplayName } from "../../../src/lib/structuredData";
 import { divisionSearchDescription, divisionSiteTitle } from "../../../src/data/divisionSeo";
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
@@ -16,7 +16,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   if (!unit) return {};
   const title = divisionSiteTitle(unit);
   const description = divisionSearchDescription(unit);
-  return { title: { absolute: title }, description, alternates: { canonical: `/unit/${slug}` }, openGraph: { siteName: unit.name, title, description, url: `/unit/${slug}`, images: unit.hero ? [{ url: unit.hero, alt: unit.name }] : [] }, twitter: { card: "summary_large_image", title, description } };
+  return { title: { absolute: title }, description, alternates: { canonical: `/unit/${slug}` }, openGraph: { siteName: siteDisplayName, title, description, url: `/unit/${slug}`, images: unit.hero ? [{ url: unit.hero, alt: unit.name }] : [] }, twitter: { card: "summary_large_image", title, description } };
 }
 export default async function Page({ params }: { params: Promise<{ slug: string }> }) {
   await connection();

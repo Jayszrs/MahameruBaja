@@ -6,7 +6,7 @@ import { readPublicSiteContent } from "../../src/lib/siteContentStore";
 import { readPublicDivisions } from "../../src/lib/divisionStore";
 import { visibleInDivision, contentOwner } from "../../src/data/divisionCms";
 import { accountDivisionSlugs } from "../../src/data/socialMedia";
-export const metadata = { title: "Sosial Media & Cerita Mahameru Baja", description: "Jelajahi kanal Instagram, TikTok, YouTube, serta cerita material dan proses Mahameru Baja.", alternates: { canonical: "/sosial-media" } };
+export const metadata = { title: "Sosial Media & Cerita", description: "Jelajahi kanal Instagram, TikTok, YouTube, serta cerita material dan proses Mahameru Baja.", alternates: { canonical: "/sosial-media" } };
 export default async function Page({ searchParams }: { searchParams: Promise<{ divisi?: string }> }) {
   await connection();
   const [content, divisions] = await Promise.all([readPublicSiteContent(), readPublicDivisions()]);
