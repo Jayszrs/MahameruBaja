@@ -1,4 +1,5 @@
 import type { Division } from "../data/divisionCms";
+import { companyEmail, divisionEmail } from "../data/businessEmail";
 export const siteDisplayName = "Mahameru Baja";
 const siteAlternateNames = ["Mahameru Baja Indonesia", "Mahameru"];
 
@@ -13,6 +14,7 @@ export function organizationSchema(base: string) {
     name: "Mahameru Baja Indonesia",
     alternateName: [siteDisplayName, "Mahameru", "MBI"],
     url: base,
+    email: companyEmail,
     logo: {"@type":"ImageObject",url:`${base}/apple-touch-icon.png`,width:180,height:180,caption:"Logo MBI — Mahameru Baja Indonesia"},
   };
 }
@@ -31,6 +33,7 @@ export function divisionBusinessSchema(division: Division, base: string) {
     description: division.description,
     image: division.hero ? new URL(division.hero, base).href : undefined,
     telephone,
+    email: divisionEmail(division.slug),
     // Keep the complete CMS address without guessing administrative fields.
     address: division.address ? { "@type": "PostalAddress", streetAddress: division.address, addressCountry: "ID" } : undefined,
     areaServed: division.area || undefined,

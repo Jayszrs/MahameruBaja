@@ -3,6 +3,7 @@ import { PublicSection } from "./PublicText";
 import PublicText from "./PublicText";
 import Image from "./CmsImage";
 import { mainLogo } from "../data/companyIdentity";
+import { companyEmail, divisionEmail } from "../data/businessEmail";
 import {contactIllustration} from "../data/contactIllustrations";
 import { useDivisionDirectory } from "./DivisionDirectory";
 
@@ -13,13 +14,19 @@ import { contactVisibleInDivision, internationalPhone, type TeamContact } from "
 
 export default function ContactDirectory({ contacts, divisionSlug }: { contacts: TeamContact[]; divisionSlug?: string }) {
   const { divisions } = useDivisionDirectory();
-  const [selected, setSelected] = useState(divisionSlug || "all");
+  const [filter, setSelected] = useState("all");
+  const selected = divisionSlug ?? filter;
   const visible = contacts.filter(c => c.published && (selected === "all" ? c.audience === undefined || c.audience.length > 0 : contactVisibleInDivision(c,selected)));
   const unit = divisions.find(d => d.slug === selected);
+  const email = selected === "all" ? companyEmail : divisionEmail(selected);
   return <PublicText><PublicSection section="contacts"><section className="contact-directory" data-static-motion id="tim-kontak">
     <div className="industrial-container">
       <div className="directory-heading" data-reveal><div><p className="industrial-eyebrow">ORANG YANG TEPAT / LANGKAH BERIKUTNYA</p><h2>Mari bicarakan<br /><em>kebutuhan Anda.</em></h2></div><p>Pilih divisi, lalu hubungi tim untuk produk, gambar kerja, atau kebutuhan proyek Anda.</p></div>
       {!divisionSlug && <div className="directory-toolbar"><label htmlFor="contact-division">Hubungi kami — pilih divisi<select id="contact-division" value={selected} onChange={e => setSelected(e.target.value)}><option value="all">Semua divisi</option>{divisions.map(d => <option value={d.slug} key={d.slug}>{d.name} — {d.label}</option>)}</select></label>{unit && <Link href={`/unit/${unit.slug}`}>Lihat profil divisi ↗</Link>}</div>}
+      {email && <p className="mb-6 text-sm leading-relaxed">
+        {selected === "all" ? "Email perusahaan" : "Email divisi"}{" "}
+        <a className="font-semibold underline underline-offset-4 [overflow-wrap:anywhere]" href={`mailto:${email}`} data-cms-static data-no-translate translate="no">{email}</a>
+      </p>}
       <div className="directory-cards">{visible.map(contact => {
         const provider = unit || divisions.find(d => contact.divisions.includes(d.slug));
         const message = `Halo ${contact.name}, saya ingin berkonsultasi${unit ? ` tentang ${unit.name} (${unit.label})` : " dengan Mahameru Baja"}.`;
