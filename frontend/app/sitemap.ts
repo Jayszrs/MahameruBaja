@@ -14,7 +14,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const lastModified: Partial<Record<string, string>> = {
     "": "2026-12-06T00:00:00+07:00",
     "/tentang-kami": "2026-12-06T00:00:00+07:00",
-    "/jasa": "2026-12-06T00:00:00+07:00",
+    "/jasa": "2026-12-07T00:00:00+07:00",
     "/unit/laser-cutting/layanan": "2026-12-06T00:00:00+07:00",
     "/unit/fabrikasi-erection/layanan": "2026-12-06T00:00:00+07:00",
   };

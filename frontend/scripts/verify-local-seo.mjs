@@ -63,6 +63,8 @@ try {
       assert(data.graph.some(node => node["@type"] === "Service"));
       assert.match(data.localText, /DWG.*DXF/s);
       assert.match(data.guide, /cutting laser.*gambar kerja/is);
+      assert.match(data.guide, /cara minta harga cutting laser plat besi/i);
+      assert.match(data.guide, /jasa tekuk plat/i);
       for (const keyword of ["cutting laser tambun", "cutting laser bekasi", "jasa cutting laser"]) {
         assert(data.text.toLowerCase().includes(keyword), `${route}: requested phrase is visible without JavaScript: ${keyword}`);
       }
