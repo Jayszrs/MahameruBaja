@@ -15,7 +15,7 @@ export default function LaserServiceGuide({ articles }: { articles: Article[] })
     <div className="service-flow-heading">
       <div>
         <h3>Cara minta harga cutting laser plat besi</h3>
-        <p>Untuk penawaran potong plat besi custom, sertakan gambar kerja, jenis dan ketebalan plat, ukuran, serta jumlah. Pola potong dan finishing ikut menentukan biaya.</p>
+        <p>Untuk penawaran potong plat besi custom, sertakan gambar kerja, jenis dan ketebalan plat, ukuran, serta jumlah. Untuk panel atau komponen plat, tandai bentuk luar dan posisi lubangnya. Pola potong dan finishing ikut menentukan biaya.</p>
         <p>Kalau perlu jasa tekuk plat, tandai arah dan sudut tekuk serta ukuran akhir. Siapkan satu daftar untuk pekerjaan cutting laser dan bending supaya tim bisa meninjau keduanya sekaligus.</p>
       </div>
       <Link href="#request" className="home-button home-button-primary">Mulai isi kebutuhan</Link>

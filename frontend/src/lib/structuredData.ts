@@ -54,12 +54,19 @@ export function faqSchema(base: string, path: string, faqs: { question: string; 
   };
 }
 
-export function breadcrumbSchema(base: string, path: string, name: string) {
+export function breadcrumbSchema(base: string, path: string, name: string, parent?: { path: string; name: string }) {
+  const trail = [
+    { path: "/", name: "Beranda" },
+    ...(parent ? [parent] : []),
+    { path, name },
+  ];
   return {
     "@type": "BreadcrumbList",
-    itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Beranda", item: `${base}/` },
-      { "@type": "ListItem", position: 2, name, item: `${base}${path}` },
-    ],
+    itemListElement: trail.map((entry, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: entry.name,
+      item: `${base}${entry.path}`,
+    })),
   };
 }
