@@ -165,6 +165,10 @@
     "area": "ArticleDetailPage"
   },
   {
+    "source": "Contoh spesifikasi untuk penawaran",
+    "area": "ArticleDetailPage"
+  },
+  {
     "source": "Informasi",
     "area": "ArticleDetailPage",
     "areas": [
@@ -1938,11 +1942,19 @@
     "area": "LaserServiceGuide"
   },
   {
+    "source": "Contoh spesifikasi untuk dikirim",
+    "area": "LaserServiceGuide"
+  },
+  {
     "source": "Cutting laser plat besi, bending, dan fabrikasi",
     "area": "LaserServiceGuide"
   },
   {
     "source": "Fabrikasi",
+    "area": "LaserServiceGuide"
+  },
+  {
+    "source": "Harga potong plat bergantung pada jenis dan ketebalan bahan, panjang jalur potong, jumlah lubang, jumlah komponen, serta kebutuhan tekuk dan finishing. Cantumkan juga apakah bahan sudah tersedia atau perlu disiapkan.",
     "area": "LaserServiceGuide"
   },
   {
@@ -1954,7 +1966,7 @@
     "area": "LaserServiceGuide"
   },
   {
-    "source": "Kalau perlu jasa tekuk plat, tandai arah dan sudut tekuk serta ukuran akhir. Siapkan satu daftar untuk pekerjaan cutting laser dan bending supaya tim bisa meninjau keduanya sekaligus.",
+    "source": "Panel dari plat besi 3 mm, ukuran 200 × 300 mm, sebanyak 12 buah. Lampirkan gambar dengan diameter dan posisi empat lubang. Jika satu sisi perlu ditekuk 90°, tandai arah tekuk dan tulis panjang sisi yang diinginkan pada gambar.",
     "area": "LaserServiceGuide"
   },
   {
@@ -1982,7 +1994,7 @@
     "area": "LaserServiceGuide"
   },
   {
-    "source": "Untuk penawaran potong plat besi custom, sertakan gambar kerja, jenis dan ketebalan plat, ukuran, serta jumlah. Pola potong dan finishing ikut menentukan biaya.",
+    "source": "Untuk gambar DWG atau DXF, tuliskan satuan ukuran dan tandai garis potong, posisi lubang, serta garis tekuk. Kalau perlu jasa tekuk plat, sertakan arah dan sudut tekuk, panjang sisi, dan ukuran akhir setelah ditekuk. PDF atau foto dengan sketsa berdimensi bisa dipakai untuk peninjauan awal.",
     "area": "LaserServiceGuide"
   },
   {

@@ -13,7 +13,7 @@ import { laserFAQs } from "../../src/data/business";
 import { contentOwner, visibleInDivision } from "../../src/data/divisionCms";
 
 const title = "Jasa Cutting Laser Bekasi & Tambun | MBI Laser Cutting";
-const description = "Jasa cutting laser plat besi dan bending plat di Tambun, Bekasi. Kirim gambar DWG, DXF, atau PDF, spesifikasi material, dan jumlah untuk penawaran.";
+const description = "Jasa cutting laser dan bending plat di Tambun, Bekasi. Cek faktor harga dan contoh spesifikasi, lalu kirim DWG, DXF, atau PDF untuk penawaran.";
 export const metadata: Metadata = {
   title: { absolute: title },
   description,

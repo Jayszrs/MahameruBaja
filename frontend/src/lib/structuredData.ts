@@ -15,7 +15,13 @@ export function organizationSchema(base: string) {
     alternateName: [siteDisplayName, "Mahameru", "MBI"],
     url: base,
     email: companyEmail,
-    logo: {"@type":"ImageObject",url:`${base}/apple-touch-icon.png`,width:180,height:180,caption:"Logo MBI — Mahameru Baja Indonesia"},
+    logo: {
+      "@type": "ImageObject",
+      url: `${base}/icon-512x512.png`,
+      width: 512,
+      height: 512,
+      caption: "Logo MBI — Mahameru Baja Indonesia",
+    },
   };
 }
 

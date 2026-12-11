@@ -47,6 +47,10 @@ try {
       const website = data.graph.find(node => node["@type"] === "WebSite");
       assert.equal(website?.name, "Mahameru Baja");
       assert(website.alternateName.includes("Mahameru"));
+      const organization = data.graph.find(node => node["@type"] === "Organization");
+      assert.equal(organization?.logo?.url, `${canonicalOrigin}/icon-512x512.png`);
+      assert.equal(organization.logo.width, 512);
+      assert.equal(organization.logo.height, 512);
     }
     assert.deepEqual(data.icons, ["/favicon.png"], `${route} declares the Mahameru Baja favicon`);
     assert(data.serviceLinks.length >= 8 && data.serviceLinks.every(link => /bekasi/i.test(link.text)), `${route} useful Bekasi service links`);
@@ -92,7 +96,14 @@ try {
   const robotsText = await robots.text();
   assert(robotsText.includes(`Sitemap: ${canonicalOrigin}/sitemap.xml`));
   assert(!/^Disallow: \/\s*$/m.test(robotsText));
-  for (const [file, size] of [['favicon.png', 96], ['apple-touch-icon.png', 180]]) {
+  const pngIcons = [
+    ["favicon.png", 96],
+    ["favicon-96x96.png", 96],
+    ["apple-touch-icon.png", 180],
+    ["icon-192x192.png", 192],
+    ["icon-512x512.png", 512],
+  ];
+  for (const [file, size] of pngIcons) {
     const response = await fetch(`${base}/${file}`);
     assert.equal(response.status, 200, file);
     assert.match(response.headers.get('content-type'), /image\/png/);
@@ -101,6 +112,7 @@ try {
   }
   const icon = await fetch(`${base}/favicon.ico`);
   assert.equal(icon.status, 200);
+  assert.match(icon.headers.get("content-type"), /image\/(?:x-icon|vnd\.microsoft\.icon)/);
   const iconBytes = Buffer.from(await icon.arrayBuffer());
   assert.equal(iconBytes.readUInt16LE(2), 1, 'Valid ICO resource');
   const sitemap = await fetch(`${base}/sitemap.xml`);

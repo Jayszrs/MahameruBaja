@@ -9,8 +9,12 @@ const output = name => fileURLToPath(new URL(`../public/${name}`, import.meta.ur
 const mask = Buffer.from('<svg width="525" height="530"><polygon points="142,0 372,0 525,80 525,530 0,530 0,80" fill="white"/></svg>');
 const artwork = await sharp(source).extract({ left: 458, top: 520, width: 525, height: 530 }).composite([{ input: mask, blend: "dest-in" }]).png().toBuffer();
 const raster = size => sharp(artwork).flatten({ background: "#ffffff" }).resize(size, size, { fit: "contain", background: "#ffffff" }).ensureAlpha().png({ compressionLevel: 9 }).toBuffer();
-await writeFile(output("favicon.png"), await raster(96));
+const favicon = await raster(96);
+await writeFile(output("favicon.png"), favicon);
+await writeFile(output("favicon-96x96.png"), favicon);
 await writeFile(output("apple-touch-icon.png"), await raster(180));
+await writeFile(output("icon-192x192.png"), await raster(192));
+await writeFile(output("icon-512x512.png"), await raster(512));
 const sizes = [16, 32, 48, 64];
 const images = await Promise.all(sizes.map(raster));
 const directory = Buffer.alloc(6 + sizes.length * 16);
@@ -25,4 +29,4 @@ for (let index = 0; index < sizes.length; index++) {
   offset += images[index].length;
 }
 await writeFile(output("favicon.ico"), Buffer.concat([directory, ...images]));
-console.log("Packaged original MBI logo: favicon.ico, favicon.png (96px), apple-touch-icon.png (180px)");
+console.log("Packaged MBI icons: favicon.ico, favicon.png, favicon-96x96.png, apple-touch-icon.png, icon-192x192.png, icon-512x512.png");
