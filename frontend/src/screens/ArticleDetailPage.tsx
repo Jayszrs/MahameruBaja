@@ -16,8 +16,9 @@ function formatDate(dateStr: string) {
 
 export default function ArticleDetailPage({ article, related }: { article: Article; related: Article[] }) {
   const { ref, visible } = useReveal();
-  const { divisionWhatsApp } = useDivisionDirectory();
+  const { divisions, divisionWhatsApp } = useDivisionDirectory();
   const laser = /laser|bending/i.test(`${article.title} ${article.category}`);
+  const showPlateService = article.slug === 'jenis-plat-besi-dan-aplikasinya' && divisions.some(division => division.slug === 'laser-cutting');
 
   return (
     <WebsiteTextScope ownerDivision={article.ownerDivision || null}><PublicText><div className="article-reading-page article-news-page" data-static-motion>
@@ -56,6 +57,12 @@ export default function ArticleDetailPage({ article, related }: { article: Artic
             <p className="text-base text-muted leading-relaxed mb-6 font-medium">{article.excerpt}</p>
             <hr className="border-rule mb-6" />
             <ArticleContent content={article.content} />
+            {showPlateService && (
+              <p className="mt-6 text-sm text-graphite leading-relaxed">
+                Setelah memilih jenis dan ketebalan plat, siapkan gambar dan jumlah komponen untuk{' '}
+                <Link to="/jasa" className="font-semibold text-brand underline underline-offset-4">konsultasi potong dan tekuk plat di Bekasi</Link>.
+              </p>
+            )}
           </article>
 
           {/* CTA card */}

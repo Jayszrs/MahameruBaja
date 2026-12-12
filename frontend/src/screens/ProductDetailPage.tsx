@@ -12,7 +12,7 @@ import { useReveal } from '../hooks/useReveal';
 import { useQuotation } from '../context/QuotationContext';
 
 export default function ProductDetailPage({ inventory = [], selectedDivision }: { inventory?: InventoryItem[]; selectedDivision?: string }) {
-  const { divisionWhatsApp } = useDivisionDirectory();
+  const { divisions, divisionWhatsApp } = useDivisionDirectory();
   const { slug } = useParams<{ slug: string }>();
   const products = resolvedInventoryProducts(inventory);
   const product = products.find(product => product.slug === slug);
@@ -24,6 +24,7 @@ export default function ProductDetailPage({ inventory = [], selectedDivision }: 
 
   if (!product) return <Navigate to="/produk" replace />;
 
+  const showLaserService = product.categorySlug === 'plat-besi' && divisions.some(division => division.slug === 'laser-cutting');
   const stock = inventory.filter(i => i.productId === product.id && i.listed);
   const selectedStock = stock.find(i => i.division === selectedDivision) || stock[0];
   const contactDivision = selectedStock?.division || "retail-tambun";
@@ -110,6 +111,13 @@ export default function ProductDetailPage({ inventory = [], selectedDivision }: 
             </div>
 
             <p className="text-sm text-steel-grey leading-relaxed mb-5">{product.description}</p>
+
+            {showLaserService && (
+              <p className="text-sm text-steel-grey leading-relaxed mb-5">
+                Butuh plat dipotong atau ditekuk sesuai gambar?{' '}
+                <Link to="/jasa" className="font-semibold text-brand underline underline-offset-4">Lihat jasa cutting laser dan bending di Bekasi</Link>.
+              </p>
+            )}
 
             <ProductInventory items={stock} selectedDivision={selectedDivision} />
 
